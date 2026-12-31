@@ -2,6 +2,7 @@
 layout: post
 title: A practical approach to event sourcing, CQRS and DDD
 author: Tadas Šubonis
+date: '2026-12-31'
 tags:
 - event sourcing
 - CQRS
