@@ -5,10 +5,12 @@ layout: default
 {% assign post_words = content | strip_html | number_of_words %}
 {% assign post_read_minutes = post_words | plus: 199 | divided_by: 200 %}
 {% if post_read_minutes < 1 %}{% assign post_read_minutes = 1 %}{% endif %}
+{% capture post_toc %}{% include toc.html html=content %}{% endcapture %}
+{% assign post_toc = post_toc | strip %}
 
 <article class="post">
   <div class="post-layout">
-    <div class="post-content">
+    <div class="post-top">
       <a class="post-back" href="{{ "/" | prepend: site.baseurl }}">← All notes</a>
       <header class="post-header">
         <p class="eyebrow">Field note</p>
@@ -23,24 +25,28 @@ layout: default
           {% endif %}
         </div>
       </header>
+    </div>
 
+    {% if post_toc != "" %}
+      <aside class="post-aside">
+        <p class="toc-label">On this page</p>
+        <nav class="toc" aria-label="Table of contents">
+          {{ post_toc }}
+        </nav>
+        <div class="toc-meta">
+          <div class="toc-meta-read">{{ post_read_minutes }} min read</div>
+          <div>~{{ post_words }} words</div>
+        </div>
+      </aside>
+    {% endif %}
+
+    <div class="post-content">
       {{ content }}
 
       {% if site.show_sharing_icons %}
         {% include share_buttons.html %}
       {% endif %}
     </div>
-
-    <aside class="post-aside">
-      <p class="toc-label">On this page</p>
-      <nav class="toc" aria-label="Table of contents">
-        {% include toc.html html=content %}
-      </nav>
-      <div class="toc-meta">
-        <div class="toc-meta-read">{{ post_read_minutes }} min read</div>
-        <div>~{{ post_words }} words</div>
-      </div>
-    </aside>
   </div>
 </article>
 
